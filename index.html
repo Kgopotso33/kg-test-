@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        body {
+            background-image: url('https://static.wikia.nocookie.net/loveinterest/images/d/df/Bugs_%26_Lola_-_Space_Jam_%284%29.jpg/revision/latest/scale-to-width-down/1200?cb=20160927203115'); /* Replace with Bugs & Lola kissing image URL */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-color: #ffc0cb; /* Fallback pink if image fails to load */
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        #card {
+            background: rgba(255, 255, 255, 0.9); /* Semi-transparent white for readability */
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            max-width: 400px;
+            position: relative;
+        }
+        h2 {
+            color: #ff1493;
+            margin-bottom: 30px;
+        }
+        button {
+            padding: 12px 30px;
+            margin: 10px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        #yes {
+            background: #ff1493;
+            color: white;
+        }
+        #yes:hover {
+            background: #ff69b4;
+        }
+        #no {
+            background: #f0f0f0;
+            color: #333;
+        }
+        #no:hover {
+            background: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div id="card">
+        <h2>Dear Kwakhanya ,<br>will you be my Valentine? ❤️</h2>
+        <button id="yes" onclick="accept()">Yes</button>
+        <button id="no" onmouseover="dodge()">No</button>
+    </div>
+
+    <script>
+        function accept() {
+            document.getElementById('card').innerHTML = `
+                <h2>Yay! 🎉❤️</h2>
+                <p>You said YES!</p>
+                <p>I can't wait to spend Valentine's Day with you!</p>
+                <p>Happy Valentine's Day, love! 💕</p>
+            `;
+        }
+
+        function dodge() {
+            const noBtn = document.getElementById('no');
+            const width = noBtn.offsetWidth;
+            const height = noBtn.offsetHeight;
+
+            const maxLeft = window.innerWidth - width - 20;
+            const maxTop = window.innerHeight - height - 20;
+
+            const randomLeft = Math.floor(Math.random() * maxLeft);
+            const randomTop = Math.floor(Math.random() * maxTop);
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomLeft + 'px';
+            noBtn.style.top = randomTop + 'px';
+        }
+    </script>
+</body>
+</html>
